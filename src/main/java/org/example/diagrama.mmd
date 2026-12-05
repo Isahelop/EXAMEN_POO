@@ -1,0 +1,135 @@
+classDiagram
+    direction TB
+
+    namespace personajes {
+        class Combatiente {
+            <<abstract>>
+            -nombre: String
+            -vidaActual: int
+            -vidaMaxima: int
+            -nivel: int
+            +recibirDaño(cantidad: int) void
+            +curar(cantidad: int) void
+            +estaVivo() boolean
+            +atacar(objetivo: Combatiente) int
+            +atacar(objetivo: Combatiente, bonus: int) int
+            +calcularDaño()* int
+            #consumirRecurso() void
+        }
+        class Personaje {
+            <<abstract>>
+            -inventario: Inventario
+            -equipo: Equipo
+            -armaEquipada: Arma
+            +atacar(objetivo: Combatiente) int
+            +usarObjeto(objeto: Objeto) void
+            +equiparArma(arma: Arma) void
+            +agregarAlInventario(objeto: Objeto) void
+            +quitarDelInventario(objeto: Objeto) void
+            +soltarObjetos() List~Objeto~
+            ~setEquipo(equipo: Equipo) void
+        }
+        class Guerrero {
+            -fuerza: int
+            +calcularDaño() int
+        }
+        class Mago {
+            -COSTO_HECHIZO: int$
+            -poderMagico: int
+            -mana: int
+            +calcularDaño() int
+            #consumirRecurso() void
+        }
+        class Arquero {
+            -punteria: int
+            -flechas: int
+            +calcularDaño() int
+            #consumirRecurso() void
+        }
+        class Enemigo {
+            <<abstract>>
+        }
+        class Orco {
+            +calcularDaño() int
+        }
+        class Dragon {
+            +calcularDaño() int
+        }
+        class Equipo {
+            -MAXIMO_INTEGRANTES: int$
+            -integrantes: List~Personaje~
+            +agregarPersonaje(p: Personaje) void
+            +quitarPersonaje(p: Personaje) void
+            +disolver() void
+            +getIntegrantes() List~Personaje~
+        }
+    }
+
+    namespace loot {
+        class Objeto {
+            <<abstract>>
+            -nombre: String
+            -peso: int
+            +usar(p: Personaje)* void
+        }
+        class Arma {
+            -dañoBase: int
+            +usar(p: Personaje) void
+        }
+        class Pocion {
+            -cantidadCura: int
+            +usar(p: Personaje) void
+        }
+        class Inventario {
+            -capacidadMaximaPeso: int
+            -objetos: List~Objeto~
+            +agregarObjeto(o: Objeto) void
+            +quitarObjeto(o: Objeto) void
+            +getPesoActual() int
+            +getObjetos() List~Objeto~
+            +vaciar() List~Objeto~
+        }
+    }
+
+    namespace combate {
+        class Mazmorra {
+            -equipo: Equipo
+            -enemigos: List~Enemigo~
+            -historial: List~RegistroCombate~
+            -suelo: List~Objeto~
+            +ejecutarRonda() void
+            +simular() void
+            +haTerminado() boolean
+            +getHistorial() List~RegistroCombate~
+            +getObjetosEnSuelo() List~Objeto~
+        }
+        class RegistroCombate {
+            -atacante: String
+            -objetivo: String
+            -dano: int
+            +getAtacante() String
+            +getObjetivo() String
+            +getDano() int
+        }
+    }
+
+    Combatiente <|-- Personaje
+    Combatiente <|-- Enemigo
+    Personaje <|-- Guerrero
+    Personaje <|-- Mago
+    Personaje <|-- Arquero
+    Enemigo <|-- Orco
+    Enemigo <|-- Dragon
+    Objeto <|-- Arma
+    Objeto <|-- Pocion
+
+    Personaje "1" *-- "1" Inventario : posee
+Inventario "0..1" o-- "0..*" Objeto : contiene
+Mazmorra "0..1" o-- "0..*" Objeto : suelo
+Equipo "0..1" o-- "0..3" Personaje : integra
+Mazmorra "1" *-- "0..*" RegistroCombate : historial
+Mazmorra "0..1" --> "1" Equipo : recibe
+Mazmorra "1" --> "1..*" Enemigo : enfrenta
+Personaje "0..1" --> "0..1" Arma : equipa
+
+note for Combatiente "atacar() sobrecargado: atacar(objetivo) usa bonus 0; atacar(objetivo, bonus) suma el bonus al ataque"

@@ -39,8 +39,9 @@ public class Inventario {
     }
 
     public List<Objeto> vaciar(){
-        List<Objeto> objs = getObjetos();
+        List<Objeto> objs = new ArrayList<>(objetos);
         objetos.clear();
+        this.pesoActual = 0;
         return objs;
     }
 

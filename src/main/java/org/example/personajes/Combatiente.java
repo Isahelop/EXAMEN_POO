@@ -75,10 +75,6 @@ public abstract class Combatiente {
         return vidaActual;
     }
 
-    public static int getVidaMinima() {
-        return VIDA_MINIMA;
-    }
-
     public int getVidaMaxima() {
         return vidaMaxima;
     }

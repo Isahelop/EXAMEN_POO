@@ -85,7 +85,7 @@ public class Mazmorra {
 
     private void registrarAtaque(Combatiente atacante, Combatiente objetivo) {
         int vidaAntes = objetivo.getVidaActual();
-        int daño = atacante.atacar(objetivo);
+        atacante.atacar(objetivo);
         int vidaDespues = objetivo.getVidaActual();
 
         historial.add(new RegistroCombate(atacante.getNombre(), objetivo.getNombre(), vidaAntes - vidaDespues));

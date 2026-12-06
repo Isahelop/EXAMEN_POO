@@ -87,8 +87,12 @@ public abstract class Combatiente {
         return nombre;
     }
 
-    protected void consumirRecurso(){
+    protected void consumirRecurso(){}
 
-    }
     public abstract int calcularDaño();
+
+    @Override
+    public String toString() {
+        return "(" + nombre  + ", vidaActual= " + vidaActual + ")";
+    }
 }

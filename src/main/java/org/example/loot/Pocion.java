@@ -19,4 +19,9 @@ public class Pocion extends Objeto{
         p.curar(cantidadCura);
         p.quitarDelInventario(this);
     }
+
+    @Override
+    public String toString() {
+        return super.toString() + " [cura " + cantidadCura + "]";
+    }
 }

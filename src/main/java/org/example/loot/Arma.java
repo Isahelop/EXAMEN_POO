@@ -22,4 +22,9 @@ public class Arma extends Objeto{
     public int getDañoBase() {
         return dañoBase;
     }
+
+    @Override
+    public String toString() {
+        return super.toString() + " [daño " + dañoBase + "]";
+    }
 }

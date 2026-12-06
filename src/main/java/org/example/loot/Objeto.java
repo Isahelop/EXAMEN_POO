@@ -22,5 +22,14 @@ public abstract class Objeto {
         return peso;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
     public abstract void usar(Personaje p);
+
+    @Override
+    public String toString() {
+        return nombre + " (peso " + peso + ")";
+    }
 }

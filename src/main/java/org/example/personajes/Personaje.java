@@ -4,6 +4,7 @@ import org.example.loot.Arma;
 import org.example.loot.Inventario;
 import org.example.loot.Objeto;
 
+import java.util.Collections;
 import java.util.List;
 
 public abstract class Personaje extends Combatiente {
@@ -94,5 +95,15 @@ public abstract class Personaje extends Combatiente {
 
     void setEquipo(Equipo equipo) {
         this.equipo = equipo;
+    }
+
+    public List<Objeto> getObjetosInventario() {
+        if(inventario == null) return (List.of());
+        return inventario.getObjetos();
+    }
+
+    @Override
+    public String toString() {
+        return super.toString();
     }
 }

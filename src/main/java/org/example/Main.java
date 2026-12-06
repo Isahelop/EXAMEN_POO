@@ -110,10 +110,21 @@ public class Main {
         System.out.println("Objetos en el suelo: " + mazmorra1.getSuelo());
 
         System.out.println("\n===== 4. Fin de la mazmorra =====");
+
         dreamTeam.disolver();
+
         System.out.println("Equipo: " + dreamTeam.getIntegrantes());
         System.out.println("¿" + rafa.getNombre() + " tiene equipo? " + rafa.tieneEquipo());
         System.out.println("¿" + diego.getNombre() + " tiene equipo? " + diego.tieneEquipo());
+
+        Equipo sobrevivientes = new Equipo();
+
+        for(Personaje p : List.of(isahel,rafa,diego)){
+            if(p.estaVivo()){
+                sobrevivientes.agregarPersonaje(p);
+            }
+        }
+        System.out.println("Nuevo equipo con los sobrevivientes: " + sobrevivientes.getIntegrantes());
 
         System.out.println("\n===== Historial de combates =====");
         int numero = 1;

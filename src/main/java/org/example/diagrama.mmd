@@ -7,6 +7,7 @@ classDiagram
             -nombre: String
             -vidaActual: int
             -vidaMaxima: int
+            -VIDA_MINIMA: int$
             -nivel: int
             +recibirDaño(cantidad: int) void
             +curar(cantidad: int) void
@@ -15,18 +16,28 @@ classDiagram
             +atacar(objetivo: Combatiente, bonus: int) int
             +calcularDaño()* int
             #consumirRecurso() void
+            +getNombre() String
+            +getNivel() int
+            +getVidaActual() int
+            +getVidaMaxima() int
+            +toString() String
         }
         class Personaje {
             <<abstract>>
             -inventario: Inventario
             -equipo: Equipo
             -armaEquipada: Arma
-            +atacar(objetivo: Combatiente) int
+            +atacar(objetivo: Combatiente, bonus: int) int
+            -getDañoArma() int
             +usarObjeto(objeto: Objeto) void
             +equiparArma(arma: Arma) void
             +agregarAlInventario(objeto: Objeto) void
             +quitarDelInventario(objeto: Objeto) void
             +soltarObjetos() List~Objeto~
+            +getObjetosInventario() List~Objeto~
+            +tieneInventario() boolean
+            +tieneEquipo() boolean
+            +getEquipo() Equipo
             ~setEquipo(equipo: Equipo) void
         }
         class Guerrero {
@@ -48,6 +59,8 @@ classDiagram
         }
         class Enemigo {
             <<abstract>>
+            -DAÑO_DEFECTO: int$
+            +getDAÑO_DEFECTO() int
         }
         class Orco {
             +calcularDaño() int
@@ -71,17 +84,24 @@ classDiagram
             -nombre: String
             -peso: int
             +usar(p: Personaje)* void
+            +getNombre() String
+            +getPeso() int
+            +toString() String
         }
         class Arma {
             -dañoBase: int
             +usar(p: Personaje) void
+            +getDañoBase() int
+            +toString() String
         }
         class Pocion {
             -cantidadCura: int
             +usar(p: Personaje) void
+            +toString() String
         }
         class Inventario {
-            -capacidadMaximaPeso: int
+            -CAPACIDAD_MAXIMA: int$
+            -pesoActual: int
             -objetos: List~Objeto~
             +agregarObjeto(o: Objeto) void
             +quitarObjeto(o: Objeto) void
@@ -101,16 +121,24 @@ classDiagram
             +ejecutarRonda() void
             +simular() void
             +haTerminado() boolean
+            -primerEnemigoVivo() Combatiente
+            -primerPersonajeVivo() Personaje
+            -hayEnemigosVivos() boolean
+            -hayPersonajesVivos() boolean
+            -registrarAtaque(atacante: Combatiente, objetivo: Combatiente) void
             +getHistorial() List~RegistroCombate~
             +getSuelo() List~Objeto~
+            +getEnemigos() List~Enemigo~
         }
         class RegistroCombate {
+            <<final>>
             -atacante: String
             -objetivo: String
             -daño: int
             +getAtacante() String
             +getObjetivo() String
             +getDaño() int
+            +toString() String
         }
     }
 
@@ -134,3 +162,4 @@ Mazmorra "1" --> "1..*" Enemigo : enfrenta
 Personaje "0..1" --> "0..1" Arma : equipa
 
 note for Combatiente "atacar() sobrecargado: atacar(objetivo) usa bonus 0; atacar(objetivo, bonus) suma el bonus al ataque"
+note for Personaje "Sobrescribe atacar(objetivo, bonus) para sumar el daño del arma equipada"

@@ -24,10 +24,19 @@ public abstract class Combatiente {
 
 
     public void recibirDaño(int cantidad){
+        if(cantidad < 0 ){
+            throw new IllegalArgumentException("La cantidad no puede ser negativa");
+        }
         vidaActual = Math.max(vidaActual - cantidad, VIDA_MINIMA);
     }
 
     public void curar(int cantidad){
+        if(cantidad < 0){
+            throw new IllegalArgumentException("La cantidad no puede ser negativa");
+        }
+        if(!estaVivo()){
+            throw new IllegalStateException("El Combatiente esta muerto, no se puede curar");
+        }
         vidaActual = Math.min(vidaActual + cantidad, VIDA_MAXIMA);
     }
 
@@ -64,6 +73,10 @@ public abstract class Combatiente {
 
     public static int getVidaMinima() {
         return VIDA_MINIMA;
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 
     protected void consumirRecurso(){

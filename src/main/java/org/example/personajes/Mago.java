@@ -2,7 +2,7 @@ package org.example.personajes;
 
 public class Mago extends Personaje{
 
-    private final int COSTO_HECHIZO = 15;
+    private static final int COSTO_HECHIZO = 15;
     private int poderMagico;
     private int mana;
 

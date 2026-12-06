@@ -17,5 +17,6 @@ public class Pocion extends Objeto{
     @Override
     public void usar(Personaje p) {
         p.curar(cantidadCura);
+        p.quitarDelInventario(this);
     }
 }

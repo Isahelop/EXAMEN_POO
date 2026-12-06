@@ -93,6 +93,7 @@ classDiagram
 
     namespace combate {
         class Mazmorra {
+            -MAX_RONDAS: int$
             -equipo: Equipo
             -enemigos: List~Enemigo~
             -historial: List~RegistroCombate~
@@ -101,15 +102,15 @@ classDiagram
             +simular() void
             +haTerminado() boolean
             +getHistorial() List~RegistroCombate~
-            +getObjetosEnSuelo() List~Objeto~
+            +getSuelo() List~Objeto~
         }
         class RegistroCombate {
             -atacante: String
             -objetivo: String
-            -dano: int
+            -daño: int
             +getAtacante() String
             +getObjetivo() String
-            +getDano() int
+            +getDaño() int
         }
     }
 

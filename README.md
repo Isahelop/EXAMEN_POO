@@ -43,6 +43,23 @@ diagrama.mmd                      Diagrama de clases UML (Mermaid)
 
 ---
 
+## Análisis del dominio 
+
+### Clasificación de términos
+
+| Término | Clasificación | Justificación (si es ambiguo) |
+|---|---|---|
+| Jugador | No se modela (actor externo) | Es la persona real que controla al Personaje, no un tipo de personaje. Ningún requerimiento depende de él; la superclase es `Personaje`. |
+| Nombre | Atributo | |
+| Daño | Atributo y método | Ambiguo: es método en `recibirDaño(int)`; es atributo en `Arma` (`dañoBase`) y en `RegistroCombate` (daño causado). El ataque no se guarda: se calcula con `calcularDaño()`. |
+| Equipo | Clase | |
+| Poción | Clase (subclase de `Objeto`) | |
+| Mazmorra | Clase | |
+| Fuerza | Atributo (de `Guerrero`) | |
+| Historial | Atributo (de `Mazmorra`) | Ambiguo: es una lista (`List<RegistroCombate>`); la clase es cada registro de combate (atacante, objetivo y daño). |
+| Enemigo | Clase abstracta (subclases `Orco` y `Dragon`) | |
+| Capacidad | Atributo (de `Inventario`) | |
+---
 ## Diseño
 
 ### Jerarquía de combatientes

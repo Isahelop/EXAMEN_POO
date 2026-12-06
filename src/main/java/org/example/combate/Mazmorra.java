@@ -84,8 +84,11 @@ public class Mazmorra {
     }
 
     private void registrarAtaque(Combatiente atacante, Combatiente objetivo) {
-        int dañoGenerado = atacante.atacar(objetivo);
-        historial.add(new RegistroCombate(atacante.getNombre(), objetivo.getNombre(), dañoGenerado));
+        int vidaAntes = objetivo.getVidaActual();
+        int daño = atacante.atacar(objetivo);
+        int vidaDespues = objetivo.getVidaActual();
+
+        historial.add(new RegistroCombate(atacante.getNombre(), objetivo.getNombre(), vidaAntes - vidaDespues));
     }
 
     public List<RegistroCombate> getHistorial() {
@@ -95,4 +98,9 @@ public class Mazmorra {
     public List<Objeto> getSuelo() {
         return Collections.unmodifiableList(suelo);
     }
+
+    public List<Enemigo> getEnemigos() {
+        return Collections.unmodifiableList(enemigos);
+    }
+
 }

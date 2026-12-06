@@ -102,8 +102,4 @@ public abstract class Personaje extends Combatiente {
         return inventario.getObjetos();
     }
 
-    @Override
-    public String toString() {
-        return super.toString();
-    }
 }

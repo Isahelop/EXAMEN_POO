@@ -93,6 +93,6 @@ public abstract class Combatiente {
 
     @Override
     public String toString() {
-        return "(" + nombre  + ", vidaActual= " + vidaActual + ")";
+        return "(" + nombre  + " [" + getClass().getSimpleName() +  "] " + vidaActual + "/" + vidaMaxima + ")";
     }
 }

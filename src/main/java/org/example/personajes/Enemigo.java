@@ -2,7 +2,7 @@ package org.example.personajes;
 
 public abstract class Enemigo extends Combatiente{
 
-    private final int DAÑO_DEFECTO = 20;
+    private final int DAÑO_DEFECTO = 10;
 
     public Enemigo(String nombre, int nivel, int vidaMaxima){
         super(nombre, nivel, vidaMaxima);

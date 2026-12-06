@@ -7,7 +7,7 @@ public class Mago extends Personaje{
     private int mana;
 
     public Mago(String nombre, int nivel, int poderMagico){
-        super(nombre, nivel);
+        super(nombre, nivel,120);
         if (poderMagico < 0){
             throw new IllegalArgumentException("El valor de Poder es negativo");
         }

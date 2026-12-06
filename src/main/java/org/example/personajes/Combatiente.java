@@ -4,22 +4,26 @@ package org.example.personajes;
 public abstract class Combatiente {
     private final String nombre;
     private int vidaActual;
-    private static final int VIDA_MAXIMA = 100;
+    private final int vidaMaxima;
     private static final int VIDA_MINIMA = 0;
     private final int nivel;
 
-    public Combatiente(String nombre, int nivel){
+    public Combatiente(String nombre, int nivel, int vidaMaxima){
         if(nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException("Nombre vacio");
         }
         this.nombre = nombre;
 
-        this.vidaActual = 100;
-
-        if(nivel < 0){
-            throw new IllegalArgumentException("Numero de nivel negativo");
+        if(nivel <= 0){
+            throw new IllegalArgumentException("Numero de nivel menor o igual a 0");
         }
         this.nivel = nivel;
+        if(vidaMaxima <= 0){
+            throw new IllegalArgumentException("La vida maxima no puede ser menor o igual a 0");
+        }
+        this.vidaMaxima = vidaMaxima;
+        this.vidaActual = vidaMaxima;
+
     }
 
 
@@ -37,7 +41,7 @@ public abstract class Combatiente {
         if(!estaVivo()){
             throw new IllegalStateException("El Combatiente esta muerto, no se puede curar");
         }
-        vidaActual = Math.min(vidaActual + cantidad, VIDA_MAXIMA);
+        vidaActual = Math.min(vidaActual + cantidad, vidaMaxima);
     }
 
     public boolean estaVivo(){
@@ -73,6 +77,10 @@ public abstract class Combatiente {
 
     public static int getVidaMinima() {
         return VIDA_MINIMA;
+    }
+
+    public int getVidaMaxima() {
+        return vidaMaxima;
     }
 
     public String getNombre() {

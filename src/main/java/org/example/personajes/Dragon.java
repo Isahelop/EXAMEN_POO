@@ -3,7 +3,7 @@ package org.example.personajes;
 public class Dragon extends Enemigo{
 
     public Dragon(String nombre, int nivel){
-        super(nombre, nivel);
+        super(nombre, nivel,170);
     }
 
     @Override

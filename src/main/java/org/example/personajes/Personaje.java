@@ -12,8 +12,8 @@ public abstract class Personaje extends Combatiente {
     private Equipo equipo;
     private Arma armaEquipada;
 
-    public Personaje(String nombre, int nivel) {
-        super(nombre, nivel);
+    public Personaje(String nombre, int nivel, int vidaMaxima) {
+        super(nombre, nivel, vidaMaxima);
         inventario = new Inventario();
     }
 

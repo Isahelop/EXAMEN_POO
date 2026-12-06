@@ -5,7 +5,7 @@ public class Arquero extends Personaje{
     private int flechas;
 
     public Arquero(String nombre, int nivel, int punteria){
-        super(nombre, nivel);
+        super(nombre, nivel,100);
         if(punteria < 0){
             throw new IllegalArgumentException("Numero de punteria negativo");
         }

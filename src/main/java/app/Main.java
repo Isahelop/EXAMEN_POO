@@ -1,3 +1,5 @@
+package app;
+
 import modelo.combate.Mazmorra;
 import modelo.combate.RegistroCombate;
 import modelo.loot.Arma;

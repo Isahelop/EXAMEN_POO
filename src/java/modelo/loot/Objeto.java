@@ -1,6 +1,6 @@
-package org.example.loot;
+package modelo.loot;
 
-import org.example.personajes.Personaje;
+import modelo.personajes.Personaje;
 
 public abstract class Objeto {
     private String nombre;

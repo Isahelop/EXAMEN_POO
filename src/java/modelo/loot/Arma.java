@@ -1,7 +1,6 @@
-package org.example.loot;
+package modelo.loot;
 
-import org.example.personajes.Combatiente;
-import org.example.personajes.Personaje;
+import modelo.personajes.Personaje;
 
 public class Arma extends Objeto{
     private int dañoBase;

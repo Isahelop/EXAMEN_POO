@@ -1,10 +1,9 @@
-package org.example.personajes;
+package modelo.personajes;
 
-import org.example.loot.Arma;
-import org.example.loot.Inventario;
-import org.example.loot.Objeto;
+import modelo.loot.Arma;
+import modelo.loot.Inventario;
+import modelo.loot.Objeto;
 
-import java.util.Collections;
 import java.util.List;
 
 public abstract class Personaje extends Combatiente {

@@ -1,4 +1,4 @@
-package org.example.personajes;
+package modelo.personajes;
 
 public class Guerrero extends Personaje{
     private int fuerza;

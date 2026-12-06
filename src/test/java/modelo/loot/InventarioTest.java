@@ -1,4 +1,4 @@
-package org.example.loot;
+package modelo.loot;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

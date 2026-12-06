@@ -1,10 +1,10 @@
-package org.example.combate;
+package modelo.combate;
 
-import org.example.loot.Objeto;
-import org.example.personajes.Combatiente;
-import org.example.personajes.Enemigo;
-import org.example.personajes.Equipo;
-import org.example.personajes.Personaje;
+import modelo.loot.Objeto;
+import modelo.personajes.Combatiente;
+import modelo.personajes.Enemigo;
+import modelo.personajes.Equipo;
+import modelo.personajes.Personaje;
 
 import java.util.ArrayList;
 import java.util.Collections;

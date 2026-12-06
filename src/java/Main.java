@@ -1,12 +1,9 @@
-package org.example;
-
-
-import org.example.combate.Mazmorra;
-import org.example.combate.RegistroCombate;
-import org.example.loot.Arma;
-import org.example.loot.Objeto;
-import org.example.loot.Pocion;
-import org.example.personajes.*;
+import modelo.combate.Mazmorra;
+import modelo.combate.RegistroCombate;
+import modelo.loot.Arma;
+import modelo.loot.Objeto;
+import modelo.loot.Pocion;
+import modelo.personajes.*;
 
 import java.util.List;
 

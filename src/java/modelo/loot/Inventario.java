@@ -1,4 +1,4 @@
-package org.example.loot;
+package modelo.loot;
 
 import java.util.ArrayList;
 import java.util.Collections;

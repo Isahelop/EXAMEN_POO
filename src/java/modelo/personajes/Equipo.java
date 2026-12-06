@@ -1,4 +1,4 @@
-package org.example.personajes;
+package modelo.personajes;
 
 import java.util.ArrayList;
 import java.util.Collections;

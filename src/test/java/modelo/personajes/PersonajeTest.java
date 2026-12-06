@@ -1,7 +1,7 @@
-package org.example.personajes;
+package modelo.personajes;
 
-import org.example.loot.Arma;
-import org.example.loot.Pocion;
+import modelo.loot.Arma;
+import modelo.loot.Pocion;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

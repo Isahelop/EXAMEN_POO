@@ -1,12 +1,12 @@
-package org.example.combate;
+package modelo.combate;
 
-import org.example.loot.Arma;
-import org.example.loot.Pocion;
-import org.example.personajes.Arquero;
-import org.example.personajes.Dragon;
-import org.example.personajes.Equipo;
-import org.example.personajes.Guerrero;
-import org.example.personajes.Orco;
+import modelo.loot.Arma;
+import modelo.loot.Pocion;
+import modelo.personajes.Arquero;
+import modelo.personajes.Dragon;
+import modelo.personajes.Equipo;
+import modelo.personajes.Guerrero;
+import modelo.personajes.Orco;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

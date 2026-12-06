@@ -1,4 +1,4 @@
-package org.example.personajes;
+package modelo.personajes;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

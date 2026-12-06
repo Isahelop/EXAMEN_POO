@@ -1,4 +1,4 @@
-package org.example.combate;
+package modelo.combate;
 
 public final class RegistroCombate {
     private final String atacante;
